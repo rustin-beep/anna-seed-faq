@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PBH + qBittorrent WebUI 图文教程（QQ 群版）</title>
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?17932d0658cf55f80bdfb884739f1ec6";
+  var s = document.getElementsByTagName("script")[0];
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--fg:#e6e8ee;--dim:#9aa3b2;--acc:#4f8cff;--line:#262b36}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+header{padding:24px 18px 6px;max-width:900px;margin:0 auto}
+h1{font-size:21px;margin:0 0 6px}
+h2{font-size:17px;margin:26px 0 8px;border-left:3px solid var(--acc);padding-left:10px}
+.sub{color:var(--dim);font-size:13px}
+.back{display:inline-block;margin:8px 0;color:var(--acc);text-decoration:none;font-size:14px}
+main{max-width:900px;margin:0 auto;padding:0 18px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+figure{margin:12px 0;text-align:center}
+figure img{max-width:100%;border:1px solid var(--line);border-radius:8px;cursor:zoom-in;background:#fff}
+figcaption{color:var(--dim);font-size:13px;margin-top:6px}
+ol,ul{padding-left:22px}
+code{background:#0b0d12;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:13px}
+.tip{color:#ffd54f}
+footer{max-width:900px;margin:0 auto;padding:0 18px 36px;color:var(--dim);font-size:12px}
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:99;padding:20px}
+#lb.on{display:flex}
+#lb img{max-width:96vw;max-height:92vh;border-radius:8px;background:#fff}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="index.html">← 返回 FAQ 索引</a>
+  <h1>PBH + qBittorrent WebUI 图文教程</h1>
+  <div class="sub">整理自 QQ 群群友的截图教程（2026-12-27），原始截图由群友提供。</div>
+  <div class="sub">本网站的地址放在这里（<a href="https://github.com/rustin-beep/anna-seed-faq" target="_blank" rel="noopener">https://github.com/rustin-beep/anna-seed-faq</a>），供审计和提出建议。</div>
+</header>
+<main>
+<div class="card">
+  <p>目标：让 <b>PeerBanHelper（PBH）</b> 连上 <b>qBittorrent</b>，实现自动反吸血。</p>
+  <p>原理：PBH 通过 <b>qB 的 WebUI 接口</b> 读取 peer 信息并封禁可疑 IP。所以要先在 qB 里<b>打开 WebUI</b>，再到 PBH 里<b>添加下载器</b>。</p>
+</div>
+
+<h2>PBH 是什么？</h2>
+<div class="card">
+  <p><b>PeerBanHelper（PBH）</b> 是一款免费开源的第三方<b>反吸血</b>工具（不是 qBittorrent 官方组件）。它通过 <b>qBittorrent 的 WebUI 接口</b>读取 peer 列表，自动识别并封禁：只下不上传（吸血）、虚报进度、多拨刷流、botnet 等异常 peer。</p>
+  <p>为什么需要它：公开的 BT swarm 里存在大量「只拿数据、不回传」的吸血客户端（很多来自云厂商/数据中心）。装上 PBH 并打开反吸血模块，能保护你的上传带宽不被白嫖，把带宽留给你想帮的人。</p>
+  <p>官方仓库：<a href="https://github.com/PBH-BTN/PeerBanHelper" target="_blank" rel="noopener">github.com/PBH-BTN/PeerBanHelper</a> · 文档：<a href="https://docs.pbh-btn.com/" target="_blank" rel="noopener">docs.pbh-btn.com</a></p>
+</div>
+
+<h2>第一步：打开 qBittorrent 设置</h2>
+<div class="card">
+  <p>在 qBittorrent 主界面，点击上方工具栏的<b>蓝色齿轮（设置）</b>。</p>
+  <figure><img src="img/s1_qb_settings.png" alt="qB 设置按钮" loading="lazy"><figcaption>① 点蓝色齿轮进入「选项 / 设置」</figcaption></figure>
+</div>
+
+<h2>第二步：在「Web UI」里启用并设置账号</h2>
+<div class="card">
+  <p>左侧选 <b>Web UI</b>：</p>
+  <ol>
+    <li>勾选 <b>「Web 用户界面（远程控制）」</b></li>
+    <li>IP 地址保持 <code>*</code>（或只本机用可填 <code>127.0.0.1</code>）；<b>端口</b>默认 <code>7474</code>（可自定义，记住它）</li>
+    <li><b>用户名</b>填 <code>admin</code>（或自己定），点「更改当前密码」设一个密码并记下来</li>
+    <li>勾选「对本地主机上的客户端跳过身份验证」（可选）</li>
+    <li>点底部「应用 / 确定」</li>
+  </ol>
+  <figure><img src="img/s2_qb_webui.png" alt="qB WebUI 设置" loading="lazy"><figcaption>② 勾选 Web 用户界面，端口 7474，用户名 admin，设置密码</figcaption></figure>
+  <figure><img src="img/s3_qb_webui_filled.png" alt="填好密码" loading="lazy"><figcaption>③ 密码设好后的样子（别忘了点「应用」）</figcaption></figure>
+</div>
+
+<h2>第三步：打开 PBH，首次设置 Token</h2>
+<div class="card">
+  <p>首次运行 PBH 会进入初始化向导，先让你设置一个 <b>Token</b>（PBH 自己 WebUI 的访问口令，<b>不是</b> qB 的密码）：</p>
+  <figure><img src="img/s4_pbh_token.png" alt="PBH 设置 Token" loading="lazy"><figcaption>④ 设置 Token（PBH 自己的登录口令，自己定一个强一点的）</figcaption></figure>
+  <p class="tip">群里补充：在 PBH 的 WebUI 登录框里，用户名输你设的那个（如 <code>admin</code>），Token 输你刚设的。有人把 Token 留空，就「没密码就没密码」也能连。</p>
+</div>
+
+<h2>第四步：在 PBH 里添加下载器（qBittorrent）</h2>
+<div class="card">
+  <ol>
+    <li>下载器类型选 <b>qBittorrent</b></li>
+    <li>地址填 <code>http://127.0.0.1:7474</code>（端口用第二步你设的那个）</li>
+    <li>用户名 / 密码填第二步里 qB 的用户名和密码</li>
+    <li>点 <b>「测试下载器」</b>，提示成功后点「下一步」</li>
+  </ol>
+  <figure><img src="img/s5_pbh_add_downloader.png" alt="PBH 添加下载器" loading="lazy"><figcaption>⑤ 填 qB 的用户名/密码，点「测试下载器」→「下一步」</figcaption></figure>
+  <p>也可以点 <b>「扫描下载器」</b>，让它自动找本机开了 WebUI 的下载器：</p>
+  <figure><img src="img/s6_pbh_scan.png" alt="扫描下载器" loading="lazy"><figcaption>⑥ 提示：扫描本地网络里启用了 WebUI 的下载器（没扫到就手动填）</figcaption></figure>
+</div>
+
+<h2>第五步：看效果</h2>
+<div class="card">
+  <p>添加成功后，PBH 会开始检查你的种子和 peer，首页能看到「活动种子」：</p>
+  <figure><img src="img/s7_pbh_active_torrents.png" alt="PBH 活动种子" loading="lazy"><figcaption>⑦ PBH 看到的活动种子（速度、大小、Hash、进度、Peers）</figcaption></figure>
+  <p>「运行状态」页能看到检查次数、封禁数量、恶意:正常连接比例：</p>
+  <figure><img src="img/s8_pbh_stats.png" alt="PBH 统计" loading="lazy"><figcaption>⑧ 统计页：例如此群友「共检查 5,726 次，封禁 36 次，恶意:正常 200%」</figcaption></figure>
+</div>
+
+<h2>群友问答补充</h2>
+<div class="card">
+  <ul>
+    <li>「PBH 菜单栏没有添加下载器的窗口？」→ <b>先回 qB 设置里开 WebUI</b>，再回 PBH 里添加下载器（不是 PBH 的菜单）</li>
+    <li>「webui 的端口直接用 7474 吗？」→ <b>是的，默认 7474，可自定义</b>；记住账号、密码、端口，后面在 PBH 里填</li>
+    <li>「扫描显示未发现下载器？」→ 可以<b>手动填</b>地址/端口</li>
+    <li>「PBH 默认规则很严格会误伤吗」→ 群友普遍认为先信任 PBH，「有上传数据就说明有人在下载你的内容，是可用的」</li>
+    <li>「一定要装 PBH 吗？」→ 群公告要求所有人安装；不装容易被大公司刷流量/吸血</li>
+  </ul>
+</div>
+
+<footer>截图来自 QQ 群（2026-12-27），仅作学习使用；版权归原图作者所有。</footer>
+</main>
+<div id="lb" onclick="this.classList.remove('on')"><img id="lbimg" src="" alt=""></div>
+<script>
+document.querySelectorAll('figure img').forEach(im => {
+  im.addEventListener('click', () => {
+    document.getElementById('lbimg').src = im.src;
+    document.getElementById('lb').classList.add('on');
+  });
+});
+</script>
+</body>
+</html>

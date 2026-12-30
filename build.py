@@ -91,7 +91,7 @@ footer a{color:var(--acc)}
   <div class="tutorials">
     <div class="tut"><a href="tutorial-group-seed.html"><b>📘 教程一 · 安娜的档案做种教程</b><span>群内文档：选种原则、qBitterrent 导入、做种注意事项</span></a><a class="tut-qq" href="https://docs.qq.com/doc/DZmxIZWFyV3pGWnJC" target="_blank" rel="noopener">腾讯文档原版 ↗</a></div>
     <div class="tut"><a href="tutorial-group-qa.html"><b>📗 教程二 · 常见QA，常见答疑</b><span>群内文档：做种基础科普、选种原则、Trackers、反吸血</span></a><a class="tut-qq" href="https://docs.qq.com/doc/DZnhkeVNtV3F4S0hX" target="_blank" rel="noopener">腾讯文档原版 ↗</a></div>
-    <a class="tut" href="tutorial.html"><b>📷 教程三 · PBH + Web UI 图文教程</b><span>QQ群截图版：开启 qB WebUI、设置 PBH 下载器（一步一步）</span></a>
+    <a class="tut" href="tutorial.html"><b>📷 教程三 · PBH + Web UI 图文教程</b><span>一步一步教你开启反吸血工具 PBH，以及在浏览器里查看自己有没有被吸血。</span></a>
     <a class="tut" href="tutorial-netdisk.html"><b>☁️ 教程四 · 网盘救死种与提交</b><span>群里聊出来的做法：只捞死种、云添加成功后再分享（不设密码/永久有效），交到 map 或 issue</span></a>
   </div>
 </header>

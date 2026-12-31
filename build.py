@@ -47,6 +47,10 @@ __ANALYTICS__
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
 header{padding:26px 18px 10px;max-width:960px;margin:0 auto}
+.newyear{position:relative;margin:0 0 16px;padding:9px 34px 9px 14px;border:1px solid #5c2a2e;border-radius:10px;background:linear-gradient(90deg,#3a1216,#2b1a10);color:#ffd27a;font-size:13px;text-align:center;letter-spacing:.5px}
+.newyear b{color:#ffb347}
+.newyear .ny-close{position:absolute;top:50%;right:10px;transform:translateY(-50%);cursor:pointer;color:#c9a97a;font-size:16px;line-height:1;padding:2px 4px}
+.newyear .ny-close:hover{color:#fff}
 h1{font-size:22px;margin:0 0 6px}
 .sub{color:var(--dim);font-size:13px}
 .sub a{color:var(--acc)}
@@ -67,6 +71,11 @@ main{max-width:960px;margin:0 auto;padding:8px 18px 60px}
 .q .tag.new{color:#ff7b72;border-color:#ff7b72}
 .q .tag.upd{color:#e3b341;border-color:#e3b341}
 .a{color:#cfd5e2;margin:0;white-space:pre-wrap}
+.a table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13px;white-space:normal}
+.a th,.a td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.a th{color:var(--fg);background:#1e2230}
+.a strong{color:var(--fg)}
+.a code{font-family:Consolas,Menlo,monospace;font-size:12px;background:#232838;border-radius:4px;padding:1px 4px}
 .links{margin-top:8px;font-size:13px}
 .links a{color:var(--acc);text-decoration:none;margin-right:12px}
 .links a:hover{text-decoration:underline}
@@ -85,6 +94,7 @@ footer a{color:var(--acc)}
 </head>
 <body>
 <header>
+  <div class="newyear">🎆 新年快乐，愿每本书都有人保存，握在自己手里。 <span class="ny-close" title="关闭" onclick="this.parentNode.remove()">×</span></div>
   <h1>Anna's Archive 做种 · 常见问题索引</h1>
   <div class="sub">来自实际做种排查与社区高频重复问答 · 共 <span id="total"></span> 条 · 离线可用</div>
   <div class="sub">本网站的地址放在这里（<a href="https://github.com/rustin-beep/anna-seed-faq" target="_blank" rel="noopener">https://github.com/rustin-beep/anna-seed-faq</a>），供审计和提出建议。</div>

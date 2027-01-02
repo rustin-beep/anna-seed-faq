@@ -113,7 +113,7 @@ footer a{color:var(--acc)}
   <div class="meta" id="meta"></div>
   <div id="list"></div>
 </main>
-<footer>本页为社区经验整理，非官方。链接指向外部站点；请自行判断合规风险。数据时间：2026-12。</footer>
+<footer>本页为社区经验整理，非官方。链接指向外部站点；请自行判断合规风险。数据时间：2026-12。<br><a href="llms.txt">给 AI 助手 / agent 的阅读须知（llms.txt）</a></footer>
 <script>
 __APP_JS__
 </script>
